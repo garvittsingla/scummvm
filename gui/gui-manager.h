@@ -149,6 +149,8 @@ public:
 
 	bool _launched;
 
+	void customDraw(Graphics::ManagedSurface* surface);
+	
 	void redrawFull();
 
 	void initIconsSet();

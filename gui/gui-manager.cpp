@@ -364,7 +364,35 @@ bool GuiManager::loadNewTheme(Common::String id, ThemeEngine::GraphicsMode gfx, 
 
 	return true;
 }
+	void GuiManager::customDraw(Graphics::ManagedSurface* surface)
+{
+	_redrawStatus = kRedrawFull;
 
+	int16 oldWidth = _baseWidth;
+	int16 oldHeight = _baseHeight;
+
+	_baseWidth = surface->w;
+	_baseHeight = surface->h;
+	for (DialogStack::size_type i = 0; i < _dialogStack.size(); i++) {
+		_dialogStack[i]->reflowLayout();
+		_dialogStack[i]->drawDialog(kDrawLayerBackground);
+		_dialogStack[i]->drawDialog(kDrawLayerForeground);
+	}
+
+	_theme->drawToCustomSurface(surface);
+	_theme->clearAll();
+
+	for (DialogStack::size_type i = 0; i < _dialogStack.size(); i++) {
+		_dialogStack[i]->drawDialog(kDrawLayerBackground);
+		_dialogStack[i]->drawDialog(kDrawLayerForeground);
+	}
+
+
+	_baseWidth = oldWidth;
+	_baseHeight = oldHeight;
+	_theme->drawToBackbuffer();
+
+}
 void GuiManager::redrawFull() {
 	_redrawStatus = kRedrawFull;
 	redraw();

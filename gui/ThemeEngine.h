@@ -413,6 +413,8 @@ public:
 	 */
 	void copyBackBufferToScreen();
 
+	void drawToCustomSurface(Graphics::ManagedSurface* surface);
+
 
 	/** @name FONT MANAGEMENT METHODS */
 	//@{

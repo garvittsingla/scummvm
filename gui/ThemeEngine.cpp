@@ -2277,6 +2277,11 @@ void ThemeEngine::hideCursor() {
 	}
 }
 
+void ThemeEngine::drawToCustomSurface(Graphics::ManagedSurface *surface)
+{
+	_vectorRenderer->setSurface(surface);
+}
+
 void ThemeEngine::drawToBackbuffer() {
 	_vectorRenderer->setSurface(&_backBuffer);
 }

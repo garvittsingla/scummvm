@@ -50,7 +50,7 @@
 
 namespace GUI {
 
-void saveGUISnapshot(Graphics::Surface surf, const Common::String &filename) {
+void saveGUISnapshot(Graphics::ManagedSurface surf, const Common::String &filename) {
 	Common::DumpFile outFile;
 	Common::String outName = Common::String::format("snapshots/%s", filename.c_str());
 
@@ -63,16 +63,17 @@ void saveGUISnapshot(Graphics::Surface surf, const Common::String &filename) {
 	}
 }
 
-void handleSimpleDialog(GUI::Dialog &dialog, const Common::String &filename,Graphics::Surface surf) {
+void handleSimpleDialog(GUI::Dialog &dialog, const Common::String &filename,Graphics::ManagedSurface surf) {
 	dialog.open();         // For rendering
 	dialog.reflowLayout(); // For updating surface
-	g_gui.redrawFull();
-	g_system->grabOverlay(surf);
+	// g_gui.redrawFull();
+	// g_system->grabOverlay(surf);
+	g_gui.customDraw(&surf);
 	saveGUISnapshot(surf, filename);
 	dialog.close();
 }
 
-void loopThroughTabs(GUI::Dialog &dialog, const Common::String &lang, Graphics::Surface surf, const Common::String name) {
+void loopThroughTabs(GUI::Dialog &dialog, const Common::String &lang, Graphics::ManagedSurface surf, const Common::String name) {
 	dialog.open();
 	GUI::Widget *widget = nullptr;
 	widget = dialog.findWidget((uint32)kTabWidget);
@@ -94,7 +95,7 @@ void dumpDialogs(const Common::String &message, const Common::String &lang) {
 	TransMan.setLanguage(lang);
 #endif
 
-	Graphics::Surface surf;
+	Graphics::ManagedSurface surf;
 	surf.create(g_system->getOverlayWidth(), g_system->getOverlayHeight(), g_system->getOverlayFormat());
 
 	Common::String suffix = Common::String::format("-%dx%d-%s.png", g_system->getOverlayWidth(), g_system->getOverlayHeight(), lang.c_str());
